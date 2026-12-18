@@ -88,12 +88,12 @@ export class ChatComponent implements OnInit, OnDestroy {
       return;
     }
 
-    console.log('👤 Chat utilisateur :', user);
+    //console.log('👤 Chat utilisateur :', user);
 
     // Écoute ouverture de conversation privée (côté destinataire)
     this.chat.privateChatOpen$.subscribe({
       next: (data) => {
-        console.log('🔔 Ouverture chat privé reçue :', data);
+        console.log('🔔 Ouverture chat privé reçue :');
         this.openPrivateChatFromServer(data);
       },
     });
@@ -117,7 +117,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     username: string;
     roomId: string;
   }): void {
-    console.log('🔔 Ouverture automatique du chat :', data);
+    console.log('🔔 Ouverture automatique du chat :');
 
     const otherId = String(data.userId);
 
@@ -134,7 +134,7 @@ export class ChatComponent implements OnInit, OnDestroy {
         ...tabs,
         { userId: otherId, username: data.username },
       ]);
-      console.log('✅ Nouvel onglet privé créé :', data.username);
+      console.log('✅ Nouvel onglet privé créé ');
     }
 
     // Activer l'onglet
@@ -161,11 +161,11 @@ export class ChatComponent implements OnInit, OnDestroy {
     const user = this.chat.onlineUsers().find((u) => String(u.id) === otherId);
 
     if (!user) {
-      console.error('❌ Utilisateur introuvable :', otherId);
+      console.error('❌ Utilisateur introuvable :');
       return;
     }
 
-    console.log('📨 Demande ouverture chat privé :', user);
+    console.log('📨 Demande ouverture chat privé :');
 
     // Créer l'onglet immédiatement côté initiateur
     const exists = this.privateTabs().some((t) => t.userId === otherId);
@@ -226,7 +226,7 @@ export class ChatComponent implements OnInit, OnDestroy {
     const content = this.privateMessage.trim();
     if (!content) return;
 
-    console.log('🚀 Envoi message privé →', userId, content);
+    console.log('🚀 Envoi message privé →');
 
     this.chat.sendPrivateMessage(String(userId), content);
     this.privateMessage = '';

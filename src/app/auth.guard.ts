@@ -16,9 +16,9 @@ export const authGuard: CanActivateFn = (route, state) => {
 
 return auth.init().pipe(
     map((user) => {
-      console.log('🛡️ ADMIN GUARD - Utilisateur récupéré :', user);
+     // console.log('🛡️ ADMIN GUARD - Utilisateur récupéré :', user);
 
-       console.log('🛡️ AUTH GUARD - Route demandée :', state.url);
+     //  console.log('🛡️ AUTH GUARD - Route demandée :', state.url);
 
         // 1. L'utilisateur n'est pas connecté du tout -> Redirection login 🔐
       if (!user) {
@@ -27,56 +27,56 @@ return auth.init().pipe(
       }
     // 2. L'utilisateur est connecté et va sur la page /chat -> Tout le monde a le droit (USER et ADMIN) ✅
       if (state.url.startsWith('/chat')) {
-        console.log('✅ AUTH GUARD - Accès autorisé à /chat pour', user.role);
+        //console.log('✅ AUTH GUARD - Accès autorisé à /chat pour', user.role);
         return true;
       }
     if (state.url.startsWith('/modify')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
         if (state.url.startsWith('/upload')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+        //console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
        if (state.url.startsWith('/show')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
          if (state.url.startsWith('/board')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
              if (state.url.startsWith('/interest')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+      //  console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
                   if (state.url.startsWith('/info-update')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
                   if (state.url.startsWith('/userboard')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
         if (state.url.startsWith('/profile/')) {
-        console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
+       // console.log('✅ AUTH GUARD - Accès autorisé de modifier pour', user.role);
         return true;
       }
 
         // 3. L'utilisateur est ADMIN -> Accès autorisé partout (y compris le dashboard) ✅
       if (user.role === 'ADMIN') {
-        console.log('✅ AUTH GUARD - Accès autorisé pour l\'Admin');
+      //  console.log('✅ AUTH GUARD - Accès autorisé pour l\'Admin');
         return true;
       }
 
      // 4. L'utilisateur est USER et tente d'aller ailleurs que sur le chat (ex: /dashboard) ❌
       // On le redirige vers le chat en toute sécurité.
-      console.log(`❌ AUTH GUARD - Rôle USER interdit sur ${state.url}, redirection vers /chat`);
+      //console.log(`❌ AUTH GUARD - Rôle USER interdit sur ${state.url}, redirection vers /chat`);
       return router.createUrlTree(['/chat']);
     })
   );

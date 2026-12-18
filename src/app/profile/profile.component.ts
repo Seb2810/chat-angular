@@ -36,7 +36,7 @@ export class ProfileComponent {
       if (!user) {
         this.router.navigate(['/home']);
       } else {
-        console.log('🔥 user board data ', user);
+        console.log('🔥 user board data... ');
         this.currentUser = user;
 
         // Assurez-vous que showProfil fait bien un http.get

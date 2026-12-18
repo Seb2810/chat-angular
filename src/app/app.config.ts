@@ -19,9 +19,7 @@ export function createApollo(): any {
   const isServer = isPlatformServer(platformId);
 
   // 2. Si on est sur le serveur, IL FAUT l'URL absolue avec le port
-const uri = isServer
-    ? 'http://localhost:4000/graphql'
-    : '/graphql';
+const uri = isServer ? 'http://localhost:4000/graphql' : '/graphql';
 
       console.log('-->uri app.config' , uri);
     //const uri = '/graphql';
@@ -30,12 +28,7 @@ const uri = isServer
     console.log('🌐 SSR Apollo configuré sur :', uri);
   }
 
-  console.log(
-    '🚀 Apollo',
-    isServer ? 'SSR' : 'BROWSER',
-    '→',
-    uri
-  );
+  console.log( '🚀 Apollo', isServer ? 'SSR' : 'BROWSER', '→' , uri  );
 
   return {
     cache: new InMemoryCache(),

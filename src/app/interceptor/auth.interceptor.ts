@@ -109,9 +109,9 @@ export const authInterceptor: HttpInterceptorFn =
 
       console.log('🍪 INTERCEPTOR SSR');
 
-      console.log( 'AUTH_REQUEST :', isAuthRequest);
+     // console.log( 'AUTH_REQUEST :', isAuthRequest);
 
-      console.log( 'Cookie reçu par SSR :', cookie );
+     // console.log( 'Cookie reçu par SSR :', cookie );
 
 
       if (cookie) {
@@ -279,7 +279,7 @@ export const authInterceptor: HttpInterceptorFn =
             console.log('✅ REFRESH RÉUSSI');
 
 
-            console.log('🔁 RETRY :',req.url);
+            //console.log('🔁 RETRY :',req.url);
 
 
             /**

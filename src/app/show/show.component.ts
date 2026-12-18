@@ -33,7 +33,7 @@ export class ShowComponent {
       return;
     }
 
-    console.log('👤  utilisateur :', user);
+    console.log('👤  utilisateur ok');
 
     this.refreshImages();
   }

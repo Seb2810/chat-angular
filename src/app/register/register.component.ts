@@ -165,7 +165,7 @@ onDateChange(event: any) {
 
   this.registerForm.get('birthdate')?.setValue(value);
 
-  console.log('Date sélectionnée:', value);
+  //console.log('Date sélectionnée:', value);
 }
 
 
@@ -185,7 +185,7 @@ onDateChange(event: any) {
         next: (response) => {
 
 
-          console.log( '✅ LOGIN RÉUSSI', response);
+         // console.log( '✅ LOGIN RÉUSSI', response);
 
 
           /**

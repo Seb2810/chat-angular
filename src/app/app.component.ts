@@ -3,7 +3,7 @@ import { Component, inject, PLATFORM_ID } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
 import { AuthState } from './auth-state';
 import { NavbarComponent } from "./navbar/navbar.component";
-
+import { FooterComponent } from "./footer/footer.component";
 @Component({
     selector: 'app-root',
     standalone: true,
@@ -17,7 +17,7 @@ import { NavbarComponent } from "./navbar/navbar.component";
   ,*/
     templateUrl: './app.component.html',
     styleUrl: './app.component.css',
-    imports: [RouterOutlet, NavbarComponent]
+    imports: [RouterOutlet, NavbarComponent , FooterComponent]
 })
 export class AppComponent {
   title = 'myproject-srr';

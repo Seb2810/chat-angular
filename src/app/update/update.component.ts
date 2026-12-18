@@ -48,10 +48,8 @@ ngOnInit(): void {
         this.userService.getUser(Number(this.id)).subscribe({
 
           next: (user) => {
-      console.log('Utilisateur reçu :', user);
-      console.log('USER =', user);
-      console.log('NAME =', user?.name);
-      console.log('EMAIL =', user?.email);
+      console.log('Utilisateur reçu :');
+    
       if (!user) {
         return;
       }
@@ -116,7 +114,7 @@ ngOnInit(): void {
 
           next: (result) => {
 
-            console.log( "Utilisateur mis à jour :" , result.data );
+            console.log( "Utilisateur mis à jour " );
 
             this.userForm.reset();
 

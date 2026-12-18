@@ -46,24 +46,24 @@ private http = inject(HttpClient);
     if (!user?.id) {
       console.warn('⚠️ Aucun utilisateur authentifié pour le moment dans le service Info');
     } else {
-      console.log('👤 Utilisateur détecté dans le service Info :', user);
+      console.log('👤 Utilisateur détecté dans le service Info :');
     }
   }
 
   // 1. Remplacement de <Profil[]> par <any> (ou votre interface Profil unique) car l'API renvoie un seul objet, pas un tableau
   // 2. Remplacement de http.post par http.get
   showProfil(id: number): Observable<any> {
-    console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL... id :', id);
+   // console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL... id :', id);
     return this.http.get<any>(`/api/profil/${id}`);
   }
 
     showProfilUser(id: number): Observable<any> {
-    console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL USER... id :', id);
+   // console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL USER... id :', id);
     return this.http.get<any>(`/api/profil-user/${id}`);
   }
 
       showInfo(id: number): Observable<any> {
-    console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL USER... id :', id);
+    //console.log('🚨 ENVOI DE LA DEMANDE DE PROFIL USER... id :', id);
     return this.http.get<any>(`/api/info-user/${id}`);
   }
 }

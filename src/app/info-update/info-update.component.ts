@@ -47,7 +47,7 @@ export class InfoUpdateComponent implements OnInit, OnDestroy {
       if (!user) {
         this.router.navigate(['/home']);
       } else {
-        console.log('🔥 user board data ', user);
+        console.log('🔥 user board data ...');
         this.currentUser = user;
 
         // 1. On écoute l'observable (ex: provenant de votre service)

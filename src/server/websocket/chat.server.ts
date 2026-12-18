@@ -150,15 +150,20 @@ function createPrivateRoom(
 
 export function createChatServer(httpServer: HttpServer) {
 
+  const allowedOrigins = (
+    process.env['CLIENT_URL'] || 'http://localhost:4000'
+  ).split(',').map(origin => origin.trim());
+
+
   const io = new Server(
     httpServer,
     {
 
       cors: {
-        origin: 'http://localhost:4000',
+        origin: allowedOrigins,
         credentials: true,
       },
-
+  transports: ['websocket', 'polling'],
     },
   );
 
@@ -186,7 +191,7 @@ export function createChatServer(httpServer: HttpServer) {
         const cookieHeader = socket.handshake.headers.cookie;
 
 
-        console.log('🍪 SOCKET COOKIE :',cookieHeader);
+       // console.log('🍪 SOCKET COOKIE :',cookieHeader);
 
 
         if (!cookieHeader) {
@@ -279,7 +284,7 @@ export function createChatServer(httpServer: HttpServer) {
         };
 
 
-        console.log('✅ SOCKET AUTHENTIFIÉ :',socket.user );
+        console.log('✅ SOCKET AUTHENTIFIÉ : ok' );
 
 
         next();
@@ -306,10 +311,10 @@ export function createChatServer(httpServer: HttpServer) {
   io.on('connection', async (socket: AuthenticatedSocket) => {
 
 
-      console.log('🟢 SOCKET CONNECTÉ :' ,socket.id);
+      console.log('🟢 SOCKET CONNECTÉ : ok');
 
 
-      console.log('👤 UTILISATEUR :', socket.user );
+      console.log('👤 UTILISATEUR : ok');
 
 
       /**
@@ -487,7 +492,7 @@ export function createChatServer(httpServer: HttpServer) {
 
     if (!users.has(otherUserId)) {
 
-      console.warn( '⚠️ Utilisateur introuvable :',otherUserId );
+      console.warn( '⚠️ Utilisateur introuvable ' );
 
       return;
 
@@ -504,7 +509,7 @@ export function createChatServer(httpServer: HttpServer) {
 
     if (!otherUser) {
 
-      console.warn( '⚠️ Utilisateur introuvable :', otherUserId);
+      console.warn( '⚠️ Utilisateur introuvable :');
 
       return;
     }
@@ -537,7 +542,7 @@ export function createChatServer(httpServer: HttpServer) {
     privateRooms.add(roomId);
 
 
-    console.log(`🔐 ${userId} rejoint ${roomId}`,);
+    //console.log(`🔐 ${userId} rejoint ${roomId}`,);
 
 
       /**
@@ -648,7 +653,7 @@ export function createChatServer(httpServer: HttpServer) {
           socket.join(roomId);
 
 
-          console.log( `🔐 ${userId} rejoint ${roomId}`, );
+         // console.log( `🔐 ${userId} rejoint ${roomId}`, );
 
           /**
            * ----------------------------------------------
@@ -684,7 +689,7 @@ export function createChatServer(httpServer: HttpServer) {
 
     privateRooms.delete(roomId);
 
-    console.log(`🚪 ${username} quitte ${roomId}`);
+   // console.log(`🚪 ${username} quitte ${roomId}`);
   });
 
       /**
@@ -703,12 +708,9 @@ export function createChatServer(httpServer: HttpServer) {
   ) => {
 
      console.log('📨 MESSAGE REÇU PAR LE SERVEUR');
-    console.log('   socket.id      :', socket.id);
-    console.log('   socket.user.id :', socket.user?.id);
-    console.log('   toUserId       :', data.toUserId);
-    console.log('   text           :', data.text);
+  
 
-    console.log('👥 userSockets =',Array.from(userSockets.entries()));
+    //console.log('👥 userSockets =',Array.from(userSockets.entries()));
 
     /**
      * ==================================================
@@ -742,7 +744,7 @@ export function createChatServer(httpServer: HttpServer) {
 
     if ( !targetSockets ||targetSockets.size === 0 ) {
 
-      console.warn( '⚠️ Destinataire non connecté :',data.toUserId);
+     // console.warn( '⚠️ Destinataire non connecté :',data.toUserId);
 
       return;
     }
@@ -757,9 +759,9 @@ export function createChatServer(httpServer: HttpServer) {
     const senderSockets =userSockets.get(userId,
   );
 
-    console.log( '📤 sockets expéditeur :', senderSockets );
+   // console.log( '📤 sockets expéditeur :', senderSockets );
 
-    console.log( '📥 sockets destinataire :',  targetSockets );
+   // console.log( '📥 sockets destinataire :',  targetSockets );
 
     /**
      * ==================================================
@@ -796,7 +798,7 @@ export function createChatServer(httpServer: HttpServer) {
     };
 
 
-    console.log('🔐 MESSAGE PRIVÉ :', message);
+    console.log('🔐 MESSAGE PRIVÉ : Envoyé');
 
 
     /**
@@ -810,7 +812,7 @@ export function createChatServer(httpServer: HttpServer) {
 
       for ( const socketId of senderSockets) {
 
-    console.log( '📤 Envoi à expéditeur :',socketId,);
+    //console.log( '📤 Envoi à expéditeur :',socketId,);
 
     io.to( socketId ).emit( 'privateMessage',  message );
 
@@ -901,7 +903,7 @@ export function createChatServer(httpServer: HttpServer) {
           };
 
 
-          console.log( '💬 MESSAGE GLOBAL :',chatMessage);
+          console.log( '💬 MESSAGE GLOBAL :');
 
 
           /**
@@ -934,7 +936,7 @@ export function createChatServer(httpServer: HttpServer) {
 
       socket.leave(roomId);
 
-      console.log(`🚪 ${username} quitte ${roomId} (disconnect)`);
+      //console.log(`🚪 ${username} quitte ${roomId} (disconnect)`);
 
     }
 
@@ -979,7 +981,7 @@ export function createChatServer(httpServer: HttpServer) {
 
         }
 
-     console.log( '🔴 SOCKET DÉCONNECTÉ :',  socket.id, reason);
+     console.log( '🔴 SOCKET DÉCONNECTÉ :');
 
 
           /**

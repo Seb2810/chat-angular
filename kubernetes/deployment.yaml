@@ -1,0 +1,43 @@
+
+apiVersion: apps/v1
+kind: Deployment
+
+metadata:
+  name: myproject-srr
+  labels:
+    app: myproject-srr
+
+spec:
+  replicas: 1
+
+  selector:
+    matchLabels:
+      app: myproject-srr
+
+  template:
+    metadata:
+      labels:
+        app: myproject-srr
+
+    spec:
+      containers:
+        - name: angular-ssr
+
+          image: myproject-srr:local
+          imagePullPolicy: Never
+
+          ports:
+            - containerPort: 4000
+              name: http
+
+          resources:
+            requests:
+              cpu: 100m
+              memory: 128Mi
+            limits:
+              cpu: 500m
+              memory: 512Mi
+
+          envFrom:
+            - secretRef:
+                name: myproject-srr-secrets

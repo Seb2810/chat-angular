@@ -215,9 +215,7 @@ readonly activePrivateUserId = signal<string | null>(null);
     }
 
 
-    console.log(
-      '🔌 Connexion Socket.IO...',
-    );
+    console.log( '🔌 Connexion Socket.IO...');
 
 
     /**
@@ -226,9 +224,7 @@ readonly activePrivateUserId = signal<string | null>(null);
      * ----------------------------------------------------
      */
 
-    this.socket =
-      io(
-        'http://localhost:4000',
+    this.socket = io(
         {
           withCredentials: true,
 
@@ -248,7 +244,7 @@ readonly activePrivateUserId = signal<string | null>(null);
 
     this.socket.on('connect', () => {
 
-        console.log(  '🟢 Socket connecté :',  this.socket?.id);
+        console.log(  '🟢 Socket connecté :');
 
       },
     );
@@ -290,7 +286,7 @@ readonly activePrivateUserId = signal<string | null>(null);
 
     this.socket.on( 'users-list',( users: OnlineUser[]) => {
 
-        console.log( '👥 Utilisateurs en ligne :', users);
+       // console.log( '👥 Utilisateurs en ligne :', users);
 
 
         this.onlineUsers.set(users);
@@ -314,7 +310,7 @@ this.socket.on('private-chat-open',
     },
   ) => {
 
-    console.log(  '🔔 Demande de conversation privée reçue :',data);
+    console.log(  '🔔 Demande de conversation privée reçue :');
 
 
     /**
@@ -345,7 +341,7 @@ this.socket.on('private-chat-opened',
     },
   ) => {
 
-    console.log('📨 Demande ouverture chat privé reçue :', data );
+    console.log('📨 Demande ouverture chat privé reçue :');
 
     /**
      * Vérifie si l'onglet existe déjà.
@@ -374,7 +370,7 @@ this.socket.on('private-chat-opened',
      */
     this.activePrivateUserId.set(data.user.id);
 
-    console.log('✅ Onglet privé ajouté automatiquement', this.privateTabs());
+    console.log('✅ Onglet privé ajouté automatiquement');
 
   },
 );
@@ -415,10 +411,10 @@ this.socket.on('private-chat-opened',
         message: PrivateMessage,
       ) => {
 
-        console.log('🔐 Message privé reçu :', message,);
+        //console.log('🔐 Message privé reçu :', message,);
         console.log('📨📨📨 PRIVATE MESSAGE REÇU PAR CHAT SERVICE');
-        console.log('📨 message =', message);
-        console.log('📨 socket.id =', this.socket?.id);
+       // console.log('📨 message =', message);
+       // console.log('📨 socket.id =', this.socket?.id);
 
 
         this.privateMessages.update(
@@ -428,7 +424,7 @@ this.socket.on('private-chat-opened',
           ],
         );
 
-         console.log( '📨 privateMessages après ajout =',  this.privateMessages(),);
+        // console.log( '📨 privateMessages après ajout =',  this.privateMessages(),);
 
       },
     );

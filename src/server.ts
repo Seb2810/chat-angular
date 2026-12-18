@@ -244,9 +244,9 @@ app.get('/api/profil/:id', authenticateJWT, async (req, res) => {
  try {
     const id = parseInt(req.params['id']);
 
-    console.log('id de la requete ', id);
+    //console.log('id de la requete ', id);
 
-        console.log('id de la requete sub ', req.user.sub);
+      // console.log('id de la requete sub ', req.user.sub);
 
     if (!Number.isInteger(id) || id <= 0) {
       return res.status(400).json({ error: 'Identifiant d’image invalide.' });
@@ -286,8 +286,9 @@ app.get('/api/profil-user/:id', authenticateJWT, async (req, res) => {
 
     const id = parseInt(req.params['id']);
 
-    console.log('id de la requete ', id);
-
+   // console.log('id de la requete ', id);
+ console.log('🔎 ROUTE INFO-USER APPELÉE');
+  //  console.log('👤 ID demandé :', id);
 
 
     if (!Number.isInteger(id) || id <= 0) {
@@ -303,6 +304,8 @@ app.get('/api/profil-user/:id', authenticateJWT, async (req, res) => {
         },
        })
 
+          //console.log('📦 Résultat Prisma :', profilUser ? 'TROUVÉ' : 'INTROUVABLE');
+
         if (!profilUser) {
       return res.status(404).json({ error: 'Profil introuvable.' });
     }
@@ -315,8 +318,8 @@ app.get('/api/profil-user/:id', authenticateJWT, async (req, res) => {
 
 
      } catch (error) {
-    console.error('Erreur lors de la récupération du profil :', error);
-    return res.status(500).json({ error: 'Erreur lors de la récupération du profil.' });
+ console.error('❌ Erreur API INFO-USER :', error);
+    return res.status(500).json({ error: 'Erreur récupération profil info.' });
   }
 
 })
@@ -449,7 +452,7 @@ app.get('/api/info-user/:id', authenticateJWT, async (req, res) => {
     })
 
         if (!profiInfo) {
-          
+
       return res.status(404).json({ error: 'Infos introuvables.' });
     }
 
@@ -633,11 +636,11 @@ app.post('/api/auth/login', async (req, res) => {
 
   try {
 
-    console.log("BASE DE DONNÉES UTILISÉE :", process.env['DATABASE_URL']);
+    //console.log("BASE DE DONNÉES UTILISÉE :", process.env['DATABASE_URL']);
 
     const { email, password } = req.body;
 
-    console.log('request bodu login --> ' , req.body);
+    //console.log('request bodu login --> ' , req.body);
 
     const user = await authenticateUser(
       email,
@@ -651,7 +654,7 @@ app.post('/api/auth/login', async (req, res) => {
       });
     }
 
-    console.log('user form  auth login --->' , user);
+    console.log('user form  auth login ---> ok ' );
 
    /**
      * TOKEN COOKIE
@@ -733,9 +736,9 @@ console.log('🍪 LOGIN - Set-Cookie envoyé');
 
 app.get('/api/auth/me', authenticateJWT, async (req, res) => {
 
-     console.log('🍪 COOKIE /me :',req.headers.cookie, );
+    // console.log('🍪 COOKIE /me :',req.headers.cookie, );
 
-    console.log( '🍪 req.cookies :',req.cookies, );
+    //console.log( '🍪 req.cookies :',req.cookies, );
 
     try {
 
@@ -777,7 +780,7 @@ app.post('/api/auth/refresh', async (req, res) => {
 
       console.log(  '🔄 REFRESH TOKEN'  );
 
-      console.log('Refresh cookie :', refreshToken ? 'PRÉSENT' : 'ABSENT');
+    //  console.log('Refresh cookie :', refreshToken ? 'PRÉSENT' : 'ABSENT');
 
 
       if (!refreshToken) {
@@ -868,7 +871,7 @@ app.post('/api/auth/refresh', async (req, res) => {
 
     } catch (error) {
 
-      console.error('❌ Refresh token invalide : ', error);
+      console.error('❌ Refresh token invalide : ');
 
 
       return res.status(401).json({message: 'Refresh token invalide ou expiré'});
@@ -1027,7 +1030,7 @@ if (dateFormatee === userInput) {
       password:hashedPassword
     },
     });
-    console.log('NEW updated password ' , generatedPassword);
+    //console.log('NEW updated password ' , generatedPassword);
 
     return res.json({ password: generatedPassword });
 
@@ -1057,7 +1060,7 @@ app.post('/api/modify-password', async (req, res) => {
     } = req.body;
 
 
-    console.log("→Received registration data:", req.body);
+    //console.log("→Received registration data:", req.body);
 
      if (!email || !password || !nouveaupswd) {
       return res.status(400).json({ error: 'Email et mot de passe requis' });
@@ -1066,7 +1069,7 @@ app.post('/api/modify-password', async (req, res) => {
      // Vérifier si l'email existe déjà
     const existingUser = await prisma.user.findFirst({ where: { email } });
 
-    console.log('existingUser ' , existingUser);
+   // console.log('existingUser ' , existingUser);
 
     if (!existingUser) {
       return res.status(409).json({ error: 'Cet email est incorrect' });
@@ -1236,13 +1239,10 @@ app.use('/graphql', (req, res, next) => {
 
   console.log('🔥 REQUÊTE GRAPHQL');
 
-  console.log('METHOD :', req.method);
-
-  console.log('URL :', req.url);
-
-  console.log('ORIGIN :', req.headers.origin);
-
-  console.log('BODY :', req.body);
+ // console.log('METHOD :', req.method);
+  //console.log('URL :', req.url);
+  //console.log('ORIGIN :', req.headers.origin);
+ // console.log('BODY :', req.body);
 
   next();
 });
@@ -1304,7 +1304,7 @@ app.use(async (req, res, next) => {
  */
 if (isMainModule(import.meta.url)) {
 
-const port = 4000;
+  const port = Number(process.env['PORT'] || 4000);
 
 /**
 
@@ -1325,15 +1325,13 @@ createChatServer(httpServer,);
 * Démarrage
   */
 
-httpServer.listen(port, () => {
+httpServer.listen(port,'0.0.0.0',  () => {
 
-  console.log(`🚀 Serveur Express & WebSockets actif sur : http://localhost:${port}`);
-
-console.log( `🚀 Server : http://localhost:${port}`,);
-
-  console.log(`🚀 GraphQL : http://localhost:${port}/graphql`,);
-
-  console.log(`🚀 WebSocket : ws://localhost:${port}`,);
+  console.log('🚀 Serveur Express & WebSockets actif');
+  //console.log(`🚀 Serveur Express & WebSockets actif sur : http://localhost:${port}`);
+  // console.log( `🚀 Server : http://localhost:${port}`,);
+  //console.log(`🚀 GraphQL : http://localhost:${port}/graphql`,);
+  //console.log(`🚀 WebSocket : ws://localhost:${port}`,);
 
 },
 
@@ -1360,9 +1358,10 @@ function authenticateJWT(
 
     console.log('=================================');
   console.log('🔐 AUTHENTICATE JWT');
-  console.log('Cookie header :', req.headers.cookie);
-  console.log('Parsed cookies :', req.cookies);
-  const token = req.cookies?.['access_token'];
+
+  //console.log('Cookie header :', req.headers.cookie);
+  //console.log('Parsed cookies :', req.cookies);
+const token = req.cookies?.['access_token'];
 
   if (!token) {
     res.status(401).json({ message: 'Token manquant' });
@@ -1380,7 +1379,7 @@ function authenticateJWT(
     req.user = payload;
     next();
   } catch (error) {
-    console.error('JWT invalide :', error);
+    console.error('JWT invalide : ⚠️ ');
     res.status(401).json({ message: 'Token invalide ou expiré' });
   }
 }
@@ -1398,7 +1397,7 @@ async function getUser(id: string) {
     },
   });
 
-  console.log('User from server : ' , user);
+  //console.log('User from server : ' , user);
 
   return user ;
 }
@@ -1436,10 +1435,10 @@ async function authenticateUser(
 
 
   console.log('--- TEST SQL BRUT ---');
-  console.log('Nombre de lignes trouvées :', rows.length);
-  console.log('Contenu brut renvoyé par PostgreSQL :', rows);
-  console.log("DATABASE_URL configurée :", process.env['DATABASE_URL']);
-console.log("NODE_ENV actuel :", process.env['NODE_ENV']);
+  //console.log('Nombre de lignes trouvées :', rows.length);
+  //console.log('Contenu brut renvoyé par PostgreSQL :', rows);
+  //console.log("DATABASE_URL configurée :", process.env['DATABASE_URL']);
+   //console.log("NODE_ENV actuel :", process.env['NODE_ENV']);
 
     const client = await prisma.user.findUnique({
   where: { email },
@@ -1460,11 +1459,11 @@ console.log("NODE_ENV actuel :", process.env['NODE_ENV']);
 
 
   console.log('--- DIAGNOSTIC ID ---');
-  console.log('Valeur brute de l\'ID :', client.id);
-  console.log('Type de l\'ID selon Prisma :', typeof client.id);
-  console.log("DATABASE_URL configurée :", process.env['DATABASE_URL']);
-console.log("NODE_ENV actuel :", process.env['NODE_ENV']);
-  console.log('----------------------');
+  //console.log('Valeur brute de l\'ID :', client.id);
+ // console.log('Type de l\'ID selon Prisma :', typeof client.id);
+ // console.log("DATABASE_URL configurée :", process.env['DATABASE_URL']);
+//console.log("NODE_ENV actuel :", process.env['NODE_ENV']);
+ // console.log('----------------------');
 
     const isMatch = await bcrypt.compare( password,client.password! );
 

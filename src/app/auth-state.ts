@@ -81,7 +81,7 @@ init(): Observable<User | null> {
 
     tap((user) => {
 
-      console.log('✅ /me → utilisateur :', user);
+
 
       this.user.set(user);
 

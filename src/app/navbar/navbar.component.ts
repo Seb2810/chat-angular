@@ -42,9 +42,9 @@ export class NavbarComponent {
       const subscription = this.infoState.showInfo(userId).subscribe({
         next: (data) => {
           this.profil.set(data);
-          console.log('profil INFO ->', data);
+          //console.log('profil INFO ->', data);
         },
-        error: (err) => console.error('Erreur API profil', err),
+        error: (err) => console.error('Erreur API profil'),
       });
 
       onCleanup(() => subscription.unsubscribe());

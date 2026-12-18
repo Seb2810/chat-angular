@@ -30,19 +30,19 @@ export const userResolvers={
 
        oneUser: async (_parent: unknown, args: any) => {
 
-  console.log("args complet reçu : ", args);
+  console.log("args complet reçu  ",);
 
   // Récupérez l'id soit directement, soit s'il est imbriqué (ex: args.id ou args.input.id)
   const targetId = args.id;
 
-  console.log("id extrait one user : ", targetId);
+  //console.log("id extrait one user : ", targetId);
 
   const user = await prisma.user.findFirst({
     where: {
       id: Number(targetId),
     },
   });
-console.log("one User data ---> " , user);
+console.log("one User data ---> OK" );
 
   return user;
 }
@@ -54,9 +54,7 @@ console.log("one User data ---> " , user);
 
   createUser: async (_parent: unknown, { input }: CreateUserArgs) => {
 
-        console.log("name : " ,input.name);
-      console.log("email : " ,input.email);
-        console.log("password : " ,input.password);
+    
 
       const hashedPassword = await bcrypt.hash(input.password, 10);
 
@@ -100,7 +98,7 @@ deleteUser: async (_parent: unknown, args: any) => {
   // Récupérez l'id soit directement, soit s'il est imbriqué (ex: args.id ou args.input.id)
   const targetId = args.id;
 
-  console.log("id extrait : ", targetId);
+ // console.log("id extrait : ", targetId);
 
   const user = await prisma.user.delete({
     where: {
@@ -112,12 +110,12 @@ deleteUser: async (_parent: unknown, args: any) => {
 },
 // filepath: user.resolver.ts
 updateUser: async (_parent: unknown, args: any) => {
-  console.log("args complet reçu :", args);
+  console.log("args complet reçu : ok");
 
   const input = args.input ?? args;
   const targetId = input.id;
 
-  console.log("id extrait :", targetId);
+//  console.log("id extrait :", targetId);
 
   const user = await prisma.user.update({
     where: {

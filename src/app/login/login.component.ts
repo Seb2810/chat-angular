@@ -72,7 +72,7 @@ export class LoginComponent {
           this.authState.loading.set(false);
 
 
-          console.log('👤 AuthState.user :',  this.authState.user());
+          //console.log('👤 AuthState.user :',  this.authState.user());
 
 
           /**

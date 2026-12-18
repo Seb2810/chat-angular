@@ -16,12 +16,12 @@
                "externalDependencies": [
                  "@prisma/client",
                  "prisma",
-                 ".prisma"
+                 ".prisma",
+                  "sharp"
                ],
                "outputPath": "dist/myproject-srr",
             "index": "src/index.html",
             "browser": "src/main.ts",
-            "prerender":false,
             "polyfills": [
               "zone.js"
             ],

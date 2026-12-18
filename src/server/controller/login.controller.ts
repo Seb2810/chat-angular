@@ -18,8 +18,8 @@ export const login = async (req: any, res: any) => {
         email: string;
         password: string;
     };
-  console.log("server received:", req.body);
- console.log("credentials.email", credentials.email);
+  console.log("server received: ok");
+
 
     const consumer = await prisma.user.findUnique({
       where: { email: credentials.email }
@@ -42,7 +42,7 @@ export const login = async (req: any, res: any) => {
 
      // 2️⃣ Comparaison bcrypt
     const isMatch = await bcrypt.compare(credentials.password, client?.password as string);
-    console.log("→isMatch : ", isMatch);
+    console.log("→isMatch : ok");
 /*
  if (!bcrypt.compareSync(credentials.password, client?.password as string)) {
       return res.status(401).json({ message: "Invalid credentials" });
@@ -90,7 +90,7 @@ export const refreshToken = (req: any, res: any) => {
 
   const token = req.cookies.refreshToken as string | undefined;
 
-    console.log("→server received token:", token);
+    console.log("→server received token: ok");
 
     if (!token) return res.sendStatus(401);
 

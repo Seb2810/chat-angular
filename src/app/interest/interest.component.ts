@@ -26,7 +26,7 @@ export class InterestComponent {
       return;
     }
 
-    console.log('👤  utilisateur :', user);
+    console.log('👤  utilisateur trouvé ok :');
 
    this.currentUser = user;
 
@@ -34,7 +34,7 @@ export class InterestComponent {
 
 submit(): void{
 
- console.log('🙈​🙈​ interets ', this.interest)
+ console.log('🙈​🙈​ interets ')
 
  this.authState.interest(this.interest ).subscribe({
 

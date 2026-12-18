@@ -38,7 +38,7 @@ export class ModifyComponent {
       return;
     }
 
-    console.log('👤 Chat utilisateur :', user);
+    console.log('👤 Chat utilisateur ok ');
 
   }
 

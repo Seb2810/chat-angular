@@ -1,0 +1,52 @@
+
+
+services:
+  postgres:
+    image: postgres:15
+    container_name: myproject-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+      POSTGRES_DB: angular
+    ports:
+      - "5433:5432"
+    volumes:
+      - angular_postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d angular"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    image: myproject-srr:trixie-secure
+    container_name: myproject-srr
+    init: true
+    restart: unless-stopped
+    env_file:
+      - .env
+    ports:
+      - "4000:4000"
+    read_only: true
+    tmpfs:
+      - /tmp:rw,noexec,nosuid,size=64m
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+    mem_limit: 512m
+    cpus: 0.5
+    pids_limit: 100
+    environment:
+      NODE_ENV: production
+      PORT: 4000
+      DATABASE_URL: postgresql://${POSTGRES_USER}:${POSTGRES_PASSWORD}@host.docker.internal:5432/angular
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+volumes:
+  angular_postgres_data:
+    name: myproject-srr_postgres_data
+
